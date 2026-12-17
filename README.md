@@ -2,7 +2,7 @@
 
 This repo holds HOWL Chat release packages only. The source code is in a separate private repository.
 
-## Latest release: v1.0.0-beta.1 (Portable)
+## Latest release: v1.0.1-beta (Portable)
 
 Download it from the [Releases](https://github.com/stonewolfpc/HOWL-Chat-Releases/releases) page.
 
