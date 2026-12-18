@@ -2,6 +2,18 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v1.2.0-beta — 2026-12-18
+
+This beta carries every fix from v1.1.0-beta. Chat model downloads are fixed, and several image, persona, confirmation and spelling problems are repaired.
+
+- **Image sampler and schedule lists follow each model family (u257):** Choices that do not work for a family are greyed out, with a hover note naming the families that use them, and the app refuses the same choices before it starts a picture. Unknown families no longer get every choice, and FLUX.2 now defaults to Discrete.
+- **FLUX.2 pictures are no longer blurry or stuck with DPM++ 2M (u258):** DPM++ 2M is greyed out and refused for FLUX.2. Progress now shows "Step 20 of 20, decoding the picture" and no longer counts picture decode tiles as steps.
+- **Saved personas list and Delete work (u259):** Delete failed because the page sent the confirmation in a form the app could not read. New User Persona no longer saves a blank record.
+- **Right-click spelling suggestions work again in text boxes (u260):** Path boxes stay off for spell check, and the app's own menus are unchanged.
+- **Bubble colours apply to every bubble from that speaker (u261):** A colour picked on a character bubble or user bubble now applies to every bubble from that speaker in the whole chat, stays after close, reopen and restart, and works per speaker in multi-character chats. Older chats keep their old look until you pick a colour for that speaker.
+- **Every action with a Yes/No box now works after you click Yes (u262):** This includes chat and image model downloads, adding and removing model folders, deleting characters, chats, lorebooks, worlds, scenarios, gallery pictures and memories, wipe, exit, and workspace and backup actions. These actions had the same confirmation problem that broke persona delete.
+- **Chat model downloads use the app's own folder and fetch every needed file (u263):** New chat models go to the app's own `HOWL Chat\chat-downloads` folder by default, with a plain **Model downloads** field and **Change** button on the Models page. A folder used by image, speech or voice models gives a plain message and keeps the old folder. A missing folder falls back with a plain notice. Multi-file models show each file and size first, download every needed file (main file plus vision file), check that every file arrived complete and matches, and show Done only when every file is checked. Adding a model folder warns plainly when that folder belongs to image models.
+
 ## v1.1.0-beta — 2026-12-18
 
 This beta carries every fix from v1.0.1-beta. It includes the full security sweep and the licence, page-safety and data-at-rest fixes.
