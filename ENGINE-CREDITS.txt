@@ -1,0 +1,119 @@
+HOWL Chat 1.1.0-beta - Engine Credits and Third-Party Notices
+=============================================================
+
+HOWL Chat is owned by Stone Wolf Systems and is governed by the licence in
+LICENSE.md. The engines and libraries below are separate third-party components.
+Each keeps its own licence. Nothing here replaces those licences.
+
+The actual licence texts, provenance notes and GPL source offer are in the
+THIRD_PARTY_NOTICES folder in this package. Read THIRD_PARTY_NOTICES\README.md
+first.
+
+1. llama.cpp and ggml - language engine
+---------------------------------------
+- Project: https://github.com/ggml-org/llama.cpp
+- Licence: MIT (THIRD_PARTY_NOTICES\llama.cpp-MIT.txt and ggml-MIT.txt)
+- Version: 0.8.0-dev, build 12015, commit a34de8618b25dfc32ee43749db47d767a9f0a25d
+- Origin: llama.cpp release b12015 Windows x64 CUDA 12.4 archive
+  https://github.com/ggml-org/llama.cpp/releases/download/b12015/llama-b12015-bin-win-cuda-12.4-x64.zip
+  SHA-256 153efb71c5c792ac9e6d7b28c4779af7dea218a6a136453d6bd2f21a40eceb65
+- Files: runtime\llama (including llama-server.exe, llama-server-impl.dll and
+  the ggml CPU and CUDA libraries).
+- LLVM OpenMP runtime: libomp.dll is under the Apache License 2.0 with LLVM
+  exception. Its licence text is at THIRD_PARTY_NOTICES\libomp-Apache-2.0-LLVM.txt
+  and runtime\llama\LICENSE-LLVM-OpenMP.
+- ggml-cuda.dll is an NVIDIA CUDA build of ggml and keeps the ggml MIT licence.
+
+2. stable-diffusion.cpp - image engine
+--------------------------------------
+- Project: https://github.com/leejet/stable-diffusion.cpp
+- Licence: MIT (THIRD_PARTY_NOTICES\stable-diffusion.cpp-MIT.txt)
+- CUDA pack: runtime\stablediffusion (sd-server.exe, sd-cli.exe,
+  stable-diffusion.dll, ggml.dll, ggml-base.dll, ggml-cuda.dll, CPU backend
+  libraries, webm.dll and libwebp libraries).
+- Vulkan pack: runtime\stablediffusion-vulkan (sd-server.exe, sd-cli.exe,
+  stable-diffusion.dll, ggml-vulkan.dll and companion libraries).
+- Both packs carry the same library notices:
+  - stable-diffusion.cpp.txt (MIT)
+  - ggml.txt (MIT)
+  - libwebp.txt and libwebm.txt (BSD-3-Clause)
+  - boringssl.txt (Apache-2.0)
+- The full texts are also in THIRD_PARTY_NOTICES.
+
+3. FFmpeg - clip reader (GPL)
+-----------------------------
+- Project: https://ffmpeg.org
+- Licence: GPL-3.0-or-later (THIRD_PARTY_NOTICES\GPL-3.0.txt)
+- Version: 9.1-full_build-www.gyan.dev, built with GCC 16.2.0, static GPLv3 build
+- Origin: WinGet package Gyan.FFmpeg 9.1, archive
+  https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build.zip
+  SHA-256 f9a83be8f97b8989a223a15e4af234accd0842bacf7c126af5a3aae759785e48
+- Files: runtime\ffmpeg\ffmpeg.exe and runtime\ffmpeg\ffprobe.exe.
+- Source commit from the Gyan README: FFmpeg 74e4393595.
+- HOWL Chat does not include the FFmpeg source. The written source offer is in
+  THIRD_PARTY_NOTICES\SOURCE-OFFER.txt and FFmpeg-NOTICE.txt.
+- Open item: the Gyan full build statically includes many external libraries.
+  Their licence texts and exact versions are not included in this package.
+
+4. Piper and eSpeak NG - text-to-speech engine files
+----------------------------------------------------
+- Piper: https://github.com/rhasspy/piper (MIT,
+  THIRD_PARTY_NOTICES\Piper-MIT.txt), version 1.2.0, release 2023.11.14-2.
+- piper-phonemize: https://github.com/rhasspy/piper-phonemize (MIT,
+  THIRD_PARTY_NOTICES\piper-phonemize-MIT.txt).
+- eSpeak NG: https://github.com/espeak-ng/espeak-ng (GPL-3.0-or-later,
+  THIRD_PARTY_NOTICES\eSpeak-NG-COPYING.txt), DLL reports version 1.52.0.1.
+- ONNX Runtime: https://github.com/microsoft/onnxruntime (MIT,
+  THIRD_PARTY_NOTICES\ONNX-Runtime-MIT.txt), version 1.14.1.
+- fmt and spdlog: MIT, compiled into piper.exe
+  (THIRD_PARTY_NOTICES\fmt-MIT.txt and spdlog-MIT.txt).
+- uni-algo: Public Domain or MIT, compiled into piper_phonemize.dll
+  (THIRD_PARTY_NOTICES\uni-algo-Public-Domain-OR-MIT.txt).
+- Files: bin\piper.exe, bin\piper_phonemize.dll, bin\espeak-ng.dll,
+  bin\espeak-ng-data\, bin\onnxruntime.dll and
+  bin\onnxruntime_providers_shared.dll.
+- Origin: Piper 2023.11.14-2 Windows archive
+  https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip
+  SHA-256 f3c58906402b24f3a96d92145f58acba6d86c9b5db896d207f78dc80811efcea
+- HOWL Chat does not include the eSpeak NG source. The written source offer is
+  in THIRD_PARTY_NOTICES\SOURCE-OFFER.txt and eSpeak-NG-NOTICE.txt.
+- No Piper voice model is included. The Piper Arabic text support model data
+  file libtashkeel_model.ort is not included (no models are included).
+
+5. whisper.cpp - speech-recognition engine
+------------------------------------------
+- Project: https://github.com/ggml-org/whisper.cpp
+- Licence: MIT (THIRD_PARTY_NOTICES\whisper.cpp-MIT.txt)
+- Version: 1.9.6, release b5907
+- Origin: https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip
+  SHA-256 ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b
+- Files: bin\whisper\whisper-cli.exe and its DLLs.
+- No speech model is included.
+
+6. App framework and Go libraries
+---------------------------------
+- Go runtime: BSD-3-Clause (THIRD_PARTY_NOTICES\Go-BSD-3-Clause.txt)
+- Wails v2: MIT (THIRD_PARTY_NOTICES\Wails-MIT.txt)
+- go-toast: MIT or Unlicense (THIRD_PARTY_NOTICES\go-toast-MIT-OR-Unlicense.txt)
+- gopsutil: BSD-3-Clause (THIRD_PARTY_NOTICES\gopsutil-BSD-3-Clause.txt)
+- Imaging: MIT (THIRD_PARTY_NOTICES\imaging-MIT.txt)
+- gguf-parser-go: MIT (THIRD_PARTY_NOTICES\gguf-parser-go-MIT.txt)
+- PDF reader: BSD-3-Clause (THIRD_PARTY_NOTICES\pdf-BSD-3-Clause.txt)
+- Go x/image: BSD-3-Clause (THIRD_PARTY_NOTICES\x-image-BSD-3-Clause.txt)
+
+Models and other excluded files
+-------------------------------
+No models are included in this package: no chat or image weights (GGUF or
+safetensors), no Piper voice files (.onnx), no Whisper speech model
+(ggml-base.bin) and no libtashkeel model file. Model makers keep their own
+rights and licences. The AMD ROCm image pack is also not included.
+
+Open items
+----------
+- FFmpeg external library licence texts and exact versions are not included.
+- The exact build scripts and exact source commit for the bundled eSpeak NG DLL
+  are not recorded by the Piper release. The matching source commits are listed
+  in THIRD_PARTY_NOTICES\eSpeak-NG-NOTICE.txt.
+- Christofer must keep or host the GPL source archives and build records and
+  answer source requests through the public release page. See
+  THIRD_PARTY_NOTICES\SOURCE-OFFER.txt.
