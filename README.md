@@ -2,9 +2,9 @@
 
 This repo holds HOWL Chat release packages only. The source code is in a separate private repository.
 
-## Latest release: v1.3.0-beta (Portable)
+## Latest release: v1.3.1-beta (Portable)
 
-Download it from the [Releases](https://github.com/stonewolfpc/HOWL-Chat-Releases/releases/tag/v1.3.0-beta) page.
+Download it from the [Releases](https://github.com/stonewolfpc/HOWL-Chat-Releases/releases/tag/v1.3.1-beta) page.
 
 - Free in beta. No card and no subscription.
 - Portable only. Extract the zip and run `HOWL Chat.exe`. Nothing gets installed.
