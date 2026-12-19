@@ -2,6 +2,12 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v1.3.2-beta — 2026-12-19
+
+This beta carries every fix from v1.3.1-beta. It fixes the chat world picker, where the **Change World** list closed as soon as the mouse reached a world. The list now stays open while you move the mouse and pick a world. It still closes after you pick a world, after you click outside, or when you press Escape. The same bug on the scenario and character lists in chat is also fixed. This was tested in the browser test app and in the automated tests, not yet in the packaged desktop app.
+
+- **The chat world picker stays open when the mouse moves to a world (u285):** The **Change World** list no longer closes as soon as the mouse reaches a world. It stays open while you move the mouse and pick. It still closes after you pick a world, after you click outside, or when you press Escape. The same bug on the scenario and character lists in chat is also fixed. Tested in the browser test app and the automated tests, not yet in the packaged desktop app. Technical: each selector row has a click action with `data-howl-after` (remove the modal) and separate hover actions. The delegated dispatcher in `frontend/dist/js/html-utils.js` ran `data-howl-after` for every event on the row, including `mouseover`/`mouseout`; it now runs `data-howl-after` only for `data-howl-click`. `frontend/dist/js/shortcut-registry.js` now also dismisses `.selector-modal` on Escape. Cache versions `html-utils.js?v=47` on every page and `shortcut-registry.js?v=4` on the pages that load it.
+
 ## v1.3.1-beta — 2026-12-19
 
 This beta carries every fix from v1.3.0-beta. It repairs a memory notice that wrongly said a loaded model was refused, keeps the Think panel open while reasoning streams, cleans up logs and error reporting, fixes Models page scrolling and dropdowns, uses current names and text everywhere, and adds the First message box with a clear first message in the prompt.
