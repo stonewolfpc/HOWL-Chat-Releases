@@ -4,7 +4,7 @@ This file lists user-visible changes to HOWL Chat.
 
 ## v2.0.0-beta — 2026-12-20
 
-Repairs on dev since v1.3.2-beta. Version is not set yet.
+Repairs since v1.3.2-beta.
 
 ### Image engine and models
 
