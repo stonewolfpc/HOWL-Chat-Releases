@@ -1,4 +1,4 @@
-HOWL Chat 2.1.0-beta - Engine Credits and Third-Party Notices
+HOWL Chat 2.1.1-beta - Engine Credits and Third-Party Notices
 =============================================================
 
 HOWL Chat is owned by Stone Wolf Systems and is governed by the licence in
@@ -13,10 +13,10 @@ first.
 ---------------------------------------
 - Project: https://github.com/ggml-org/llama.cpp
 - Licence: MIT (THIRD_PARTY_NOTICES\llama.cpp-MIT.txt and ggml-MIT.txt)
-- Version: 0.8.0-dev, build 12015, commit a34de8618b25dfc32ee43749db47d767a9f0a25d
-- Origin: llama.cpp release b12015 Windows x64 CUDA 12.4 archive
-  https://github.com/ggml-org/llama.cpp/releases/download/b12015/llama-b12015-bin-win-cuda-12.4-x64.zip
-  SHA-256 153efb71c5c792ac9e6d7b28c4779af7dea218a6a136453d6bd2f21a40eceb65
+- Version: 1.2.0-dev, build 13572, commit 38551e82b479a0275da98c5593b78124f5cd8593
+- Origin: llama.cpp release b13572 Windows x64 CUDA 12.4 archive
+  https://github.com/ggml-org/llama.cpp/releases/download/b13572/llama-b13572-bin-win-cuda-12.4-x64.zip
+  SHA-256 2151a9991f7fa2b2c29a1168b5db1e58f08574e0fb8ae1a1caec6a4841e1fff1
 - Files: runtime\llama (including llama-server.exe, llama-server-impl.dll and
   the ggml CPU and CUDA libraries).
 - LLVM OpenMP runtime: libomp.dll is under the Apache License 2.0 with LLVM
@@ -28,6 +28,11 @@ first.
 --------------------------------------
 - Project: https://github.com/leejet/stable-diffusion.cpp
 - Licence: MIT (THIRD_PARTY_NOTICES\stable-diffusion.cpp-MIT.txt)
+- Version: commit f5917dd, release master-1278-f5917dd
+- Origin: CUDA pack is the stable-diffusion.cpp release master-1278-f5917dd Windows x64 CUDA 12 archive
+  https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1278-f5917dd/sd-master-f5917dd-bin-win-cuda12-x64.zip
+  SHA-256 dc814cb8bdb7e07225e1d354fdcf4dc281617fe4c1f56cad241c31aa18afd420
+  The Vulkan pack stays on release master-1204-682da3a.
 - CUDA pack: runtime\stablediffusion (sd-server.exe, sd-cli.exe,
   stable-diffusion.dll, ggml.dll, ggml-base.dll, ggml-cuda.dll, CPU backend
   libraries, webm.dll and libwebp libraries).

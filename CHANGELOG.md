@@ -2,6 +2,18 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v2.1.1-beta — 2026-12-21
+
+- **llama.cpp and stable-diffusion.cpp updated to the latest build, tested and verified.** The new binaries were run directly with the app's own arguments: an SDXL picture and chat replies on the CPU and the GPU worked. The packaged app window was not clicked through.
+
+## Engine updates — 21 December 2026
+
+Engine binaries updated after v2.1.0-beta was packaged. They ship in v2.1.1-beta.
+
+- **Image engine moved from stable-diffusion.cpp master-1218-1f84309 to master-1278-f5917dd:** The CUDA engine at the project root is now upstream release `master-1278-f5917dd` (commit `f5917dd`, published 20 December 2026 16:37 UTC), Windows x64 CUDA 12 build. Before: `master-1218-1f84309` (commit `1f84309`). Downloaded `sd-master-f5917dd-bin-win-cuda12-x64.zip` from https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1278-f5917dd/sd-master-f5917dd-bin-win-cuda12-x64.zip, 445,938,425 bytes, SHA-256 `dc814cb8bdb7e07225e1d354fdcf4dc281617fe4c1f56cad241c31aa18afd420` (matches the release digest). The downloaded `master-1266-da36a8e` zip on this PC was older and was not used. The flag list is unchanged (150 flags, none lost, none gained). Tested: `sd-server --version` and `--list-devices` report commit `f5917dd` and the GTX 1080 as `CUDA0`; the engine started with a real image model and made a picture; Go tests for the engine flags, helper pins and capability probe passed. Not tested: the packaged desktop window, the Vulkan and ROCm packs (unchanged at 682da3a), and real runs for every model family.
+
+- **Chat engine moved from llama.cpp b12015 to b13572:** The bundled `runtime/llama` folder is now upstream build `b13572` (target commit `38551e82b`, published 21 December 2026 14:14 UTC), Windows x64 CUDA 12.4 build. Before: build `12015`, commit `a34de8618`. Downloaded `llama-b13572-bin-win-cuda-12.4-x64.zip` from https://github.com/ggml-org/llama.cpp/releases/download/b13572/llama-b13572-bin-win-cuda-12.4-x64.zip, 407,684,234 bytes, SHA-256 `2151a9991f7fa2b2c29a1168b5db1e58f08574e0fb8ae1a1caec6a4841e1fff1` (matches the release digest). Upstream marks every llama.cpp build as pre-release; this is the newest build. The new binary answers `1.2.0-dev (build 13572, commit 38551e82b)`. Its help lists 353 flags (build 12015 had 336); `--defrag-thold` was dropped and the app never sent it, and `--vocab-only` was dropped so the app's capability gate omits it. Every other flag the app sends is still listed. Tested: `llama-server --version`; a real start with the Gemma 4 E4B chat model answered `/props` and `/v1/chat/completions` with a real reply on the CPU and on the GTX 1080 (43/43 layers offloaded); Go tests for the app flags and helper pins passed. Not tested: the packaged desktop window and a full app conversation.
+
 ## v2.1.0-beta — 2026-12-21
 
 Repairs since v2.0.0-beta. This build carries every fix from v2.0.0-beta.
