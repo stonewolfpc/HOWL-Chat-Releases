@@ -2,6 +2,13 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v2.2.1-beta — 2026-12-22
+
+Repairs since v2.2.0-beta. This build is portable only and carries every fix from v2.2.0-beta.
+
+- **World card pictures attach from the card and stay on it (item 61):** Pressing the picture icon inside a world card opened the picture picker, but the app then refused to read the chosen picture because its security policy blocks that kind of read, so the picture was never added. The picker now reads the chosen picture directly, without the blocked step. Saving a world now keeps the card picture inside the saved world document, the same way a character card keeps its picture, so the picture stays on the card after a reload or a restart. The same picker fix covers the character card. If a picture still cannot be read, the card shows a plain message asking you to choose it again and a safe error line is written to the log. Tested: renderer tests, a browser dev host run of the real card pages with the app security policy active, and checks that the saved world file on disk holds the picture data after save and reload. Not tested: the native Windows file picker in the packaged window.
+- **Scenario card pictures attach from the card and stay on it (item 61):** Pressing the picture icon inside a scenario card had the same blocked picture read as the world card, so the chosen picture was never added. The scenario card now uses the new direct picture read, and saving a scenario keeps the card picture inside the saved scenario document, the same way a character card keeps its picture, so the picture stays on the card after a reload or a restart. If a picture still cannot be read, the card shows a plain message asking you to choose it again and a safe error line is written to the log. Tested: renderer tests, a browser dev host run of the real scenario card page with the app security policy active, and checks that the saved scenario file on disk holds the picture data after save and reload. Not tested: the native Windows file picker in the packaged window.
+
 ## v2.2.0-beta — 2026-12-22
 
 Repairs since v2.1.1-beta. This build is portable only and carries every fix from v2.1.1-beta.
