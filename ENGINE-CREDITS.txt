@@ -1,4 +1,4 @@
-HOWL Chat 2.2.1-beta - Engine Credits and Third-Party Notices
+HOWL Chat 2.2.2-beta - Engine Credits and Third-Party Notices
 =============================================================
 
 HOWL Chat is owned by Stone Wolf Systems and is governed by the licence in
