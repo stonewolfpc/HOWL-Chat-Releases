@@ -2,6 +2,27 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v2.2.0-beta — 2026-12-22
+
+Repairs since v2.1.1-beta. This build is portable only and carries every fix from v2.1.1-beta.
+
+- **Character saves are written safely, and closing during a save warns you (item 46):** A saved character is fully written to disk before the app says it saved. If you close or shut down while a character save is still running, the app warns you and waits for it to finish.
+- **Working character cards load without a false error (item 47):** A working character card no longer shows "could not be read or parsed". A truly broken card shows one honest warning with an Edit button, and you can dismiss it.
+- **Pictures are not cut into tiles without your choice, and the memory warning uses Christofer's wording (item 45):** The warning reads: "vram will not hold this resolution for this model.  these are your choices.  it is suggested to lower the planned resolution, because running on cpu will be very slow." The choices are "Lower the planned resolution (suggested)", "Run on the processor", "Tile the picture" and Cancel, with a question-mark help box called "Your choices". Putting the decoder on the processor no longer tiles the picture, and Howl never tiles unless you choose tiling or let Howl decide.
+- **Author's Note opens as the small panel again (item 59):** It no longer stretches into a full-window overlay.
+- **New pictures save to the board you are looking at (item 52):** The page says which board will get the new picture. If that board is gone when the picture is saved, the picture goes to Uncategorized with a plain notice.
+- **Random seed gives a new seed each time and saves the lock choice (item 55):** With the seed box at -1 (Random) and Lock off, each Generate uses a new random seed while the box stays at -1. Last seed lets you use the last seed again, the dice button sets -1, and the lock choice is saved.
+- **Pictures made from chat now show under the chat message (item 57):** A finished picture is saved first and then shown under the message. If it fails, the reason stays readable there.
+- **A full image model is never listed as a VAE (item 56):** A full checkpoint is kept out of the VAE list, is not picked by autofill, and is refused with a plain message if chosen as a VAE. Only a real VAE (the image decoder part) is listed.
+- **ERNIE Image Turbo gets its own settings and a clear preview note (item 50):** ERNIE Image Turbo uses 8 steps, CFG 1, Euler sampler, Simple scheduler and flow shift 4, taken from the file. ERNIE options appear only when supported, clip skip is left out when it is not supported, and the preview says plainly that it is a rough early view.
+- **Z-Image Turbo uses its maker settings, and unknown models get no guessed settings (item 54):** Z-Image Turbo uses 8 steps, CFG 1, Euler sampler, Simple scheduler, flow shift 3 and 1024 x 1024. A model with no known settings is greyed out with a plain note instead of a guessed CFG 7.
+- **Models whose own file names their family load on the first try (item 60):** Safetensors and GGUF files now read the same family metadata tags. If Try it anyway lets the engine name the family, the app remembers that family for later loads and says so in plain words.
+- **The chat picture box has a short reminder under the prompt (item 63):** Under the Prompt field it says: "when you are done generating, just type your message and send it". The rest of the chat bar does not move.
+- **The saved-key test no longer mistakes an auto-tiling memory choice for a browser key (item 64):** The test that lists saved browser keys now records the auto-tiling memory choice correctly. App behaviour did not change.
+- **You can close the dependency download box and the download keeps going (item 66):** Close hides the box while the download keeps running. A small bar at the bottom right shows progress with an Open button that brings the box back. The bar goes away when the download ends, fails or is cancelled.
+- **A new character in a new chat shows its own first message (item 67):** A fresh chat no longer keeps the first message of a character you removed. You see the new character's first message instead.
+- **The app decides what a model file is from the file itself first (item 65):** The scanner (the part that reads model files and sorts them) now checks the file's own weight names and shapes before its tag or file name. The Model Library shows one plain line that says what the file is and, when a tag was wrong, says the file itself was used.
+
 ## v2.1.1-beta — 2026-12-21
 
 - **llama.cpp and stable-diffusion.cpp updated to the latest build, tested and verified.** The new binaries were run directly with the app's own arguments: an SDXL picture and chat replies on the CPU and the GPU worked. The packaged app window was not clicked through.
