@@ -2,6 +2,14 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v2.2.4-beta — 2026-12-22
+
+This portable beta carries every fix from v2.2.3-beta and adds one MOSS tokenizer repair.
+
+- **MOSS accepts its wrapped ByteLevel tokenizer (280468ce):** MOSS's tokenizer puts its settings inside an outer `Sequence` entry. HOWL now checks inside that wrapper and recognizes the `Split` plus `ByteLevel` setup used by the expected tokenizer, while still checking for 248,044 vocabulary entries. A wrapped tokenizer with the wrong type, such as `Metaspace`, is still refused instead of being used by mistake.
+
+**Not tried in the app by hand yet:** The MOSS tokenizer has not been used in a real image-generation workflow in the app. Positive and negative automated tests cover the wrapped ByteLevel and wrapped Metaspace cases, but they do not show that a full MOSS image job completes.
+
 ## v2.2.3-beta — 2026-12-22
 
 This portable beta carries every fix from v2.2.2-beta and adds three image-family fixes and research notes.
@@ -9,6 +17,7 @@ This portable beta carries every fix from v2.2.2-beta and adds three image-famil
 - **The image-family research matrix is included (a8f565f7):** Added a source-linked guide listing the image, video and upscaling model families the engine knows about. It explains which extra files each family may need, gives known filename examples and clearly marks details that have not been confirmed. This is a reference document; it does not mean every family was run in the app.
 - **Supported GPTQ text encoders are no longer rejected by name (37de2a49):** Some supported text-encoder files have `gptq` in their filename. The app used to reject those files based on that word alone. It now lets supported GPTQ encoders pass the name check while keeping the existing family and file-role checks.
 - **Companion files are checked and saved with the right model family (f12cae38):** Before using a MOSS tokenizer, HOWL checks its contents. It looks for the expected ByteLevel tokenizer with 248,044 vocabulary entries and skips a wrong tokenizer, such as one marked Mistral, with an explanation. Companion downloads go into the matching family folder; choosing a folder already named `companions` no longer creates a second nested `companions` folder. If the image engine reports a tokenizer error, HOWL keeps that specific error in its message.
+- **MOSS accepts its wrapped ByteLevel tokenizer:** The MOSS tokenizer's normal `Sequence` wrapper is inspected for its `Split` and `ByteLevel` stages. The 248,044 vocabulary check remains in place, and a wrapped tokenizer with a different pre-tokenizer is still refused.
 
 **Not tested by hand yet:** A real image generation using a GPTQ text encoder; downloading and using a real MOSS tokenizer and companion set; and every family listed in the research matrix. Automated tests cover the new selection and content checks, but those tests do not replace trying the full workflows in the app.
 
