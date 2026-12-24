@@ -2,6 +2,14 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v2.3.2-beta — 2026-12-24
+
+This portable beta carries every fix from v2.3.1-beta and adds one placement fix. No AI models or personal data are included.
+
+- **Single-file models stay on the graphics card when they fit there (item 90):** Models that load as one file, such as HiDream-O1, used to move the whole diffusion model to the processor when it was larger than the graphics card's memory budget. HOWL now checks which module a layer step moves instead of a fixed list position, so one-part, two-part and three-part models all take the same automatic placement path as Boogu. A real 512×512, 28-step HiDream-O1 test picture on the GTX 1080 8 GB card completed in 22.1 s in total (about 0.55 s per step after the first step), against 9–10.8 s per step before. The seed, steps, sampler and picture settings do not change. If automatic placement is refused, HOWL keeps the old fallback and says why in plain words.
+
+**Not tried by hand in this build yet:** The fix was verified by unit tests and a real engine-backed run in the browser dev host, not by a click-through in the packaged desktop app. The packaged app click-through is still for Christofer to check.
+
 ## v2.3.1-beta — 2026-12-24
 
 This portable beta carries every fix from v2.3.0-beta and adds one placement fix. No AI models or personal data are included.
