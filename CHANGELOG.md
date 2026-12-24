@@ -2,9 +2,23 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v2.3.3-beta — 2026-12-24
+
+This portable beta carries every fix from v2.3.2-beta and adds four image-family fixes plus a full image editing and ControlNet tutorial. No AI models or personal data are included.
+
+- **Follow-up batch images keep the card's spare room:** A layered model's automatic 7 GiB cap no longer blocks the next image in the same batch when the card still has room, and saved VAE tile sliders no longer restart an untiled model between images.
+- **LingBot Video is a video family and Mochi/HyperFlow say they are unsupported:** LingBot now loads as a video family with its diffusion model, Qwen3-VL 4B text encoder and Wan 2.1 VAE, while Mochi and HyperFlow rows state that the pinned engine cannot run them and are refused before start.
+- **Flux VAE sharing now covers Flux Fill, Flux Control, AuraFlow, Kolors and HiDream:** These families accept the Flux ae.safetensors in the companion picker and validator instead of refusing it by family name.
+- **Download catalogue rows for missing companion families:** SD3, SD3.5, HiDream, Flex.2, PixArt, Chroma, LongCat, Mage-Flow, Ovis, SeFi, PiD, Lens, FLUX.1 Fill and FLUX.1 Control now name their required companion parts, sizes and verified Hugging Face links; the gated SD3 VAE and Gemma 2 tokenizer point at their model pages without a direct download link.
+- **Full image editing and ControlNet tutorial:** The tutorial page now has a 12-topic **Image Editing & ControlNet** section. It starts in plain words for someone who has never touched AI and then goes deeper in the same topic. Topics cover the six mode buttons, text-to-image changes (steps, CFG, seed, sampler, scheduler, size, batch and Highres Fix), Image to Image, Inpaint, Outpaint, Upscale, the Pose Editor, ControlNet (model files, the OpenPose download, Control Strength, control pictures, supported families and when it runs), getting pictures from the board, Recall, Use Metadata, what costs time or memory on an 8 GB card, and a plain list of what the app does not do yet (including that Inpaint and Outpaint refuse ControlNet today). App behaviour is not changed; this is tutorial text only.
+
+**Not tried by hand in this build yet:** The tutorial text was rendered and checked in the browser dev host, not clicked through in the packaged desktop app. The four image-family repairs keep their earlier automated test coverage and were not re-run on a real image, video or download job in this build.
+
 ## v2.3.2-beta — 2026-12-24
 
 This portable beta carries every fix from v2.3.1-beta and adds one placement fix. No AI models or personal data are included.
+
+> "For those of you who have had speed issues with image models in the past, it may not have been your hardware. This update just enabled all the tricks that the engine supports and on my 8gb pascal blew my mind. Give this update a shot with a bigger model like hi-dream and see for yourself. I went from not having an app that can generate images on some models at all, to one that can do it in a reasonable speed."
 
 - **Single-file models stay on the graphics card when they fit there (item 90):** Models that load as one file, such as HiDream-O1, used to move the whole diffusion model to the processor when it was larger than the graphics card's memory budget. HOWL now checks which module a layer step moves instead of a fixed list position, so one-part, two-part and three-part models all take the same automatic placement path as Boogu. A real 512×512, 28-step HiDream-O1 test picture on the GTX 1080 8 GB card completed in 22.1 s in total (about 0.55 s per step after the first step), against 9–10.8 s per step before. The seed, steps, sampler and picture settings do not change. If automatic placement is refused, HOWL keeps the old fallback and says why in plain words.
 
