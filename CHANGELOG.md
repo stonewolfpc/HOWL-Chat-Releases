@@ -2,6 +2,14 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v2.3.1-beta — 2026-12-24
+
+This portable beta carries every fix from v2.3.0-beta and adds one placement fix. No AI models or personal data are included.
+
+- **Big models stay on the graphics card when they fit there (item 89):** When a model's diffusion weights alone are larger than the graphics card's memory budget, HOWL now asks the engine to keep what fits on the card and keep the rest in system memory, instead of moving the whole diffusion model to the processor. This works for every model family whose diffusion file is larger than the card, not only Boogu. A real 512×512, 4-step Boogu test image on the GTX 1080 8 GB card took 80 s in total, with 14.12 s per step after the first step, against 667 s per step before. The seed, steps, sampler and picture settings do not change. If automatic placement is refused, HOWL falls back to the old placement and says why in plain words.
+
+**Not tried by hand in this build yet:** The fix was verified by unit tests and a real engine-backed run in the browser dev host, not by a click-through in the packaged desktop app. The packaged app click-through is still for Christofer to check.
+
 ## v2.3.0-beta — 2026-12-24
 
 This portable beta carries every fix from v2.2.4-beta and adds full ControlNet support plus three repairs. No AI models or personal data are included.
