@@ -2,6 +2,48 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v3.0.1-beta — 2026-12-26
+
+**HOWL Chat v3.0.1-beta is a small beta update on top of v3.0.0-beta.** This is still a beta: it is free, portable and not finished. It keeps every fix from v3.0.0-beta and repairs the rough spots found while using the new image tools on 25 and 26 December. This portable beta contains no AI models and no personal data. Your chats, characters, worlds, settings and pictures are not changed by this update.
+
+### Plain changelog (for users)
+
+**Chat**
+
+- **Persona chosen before the first message stays in the new chat:** Choosing a User Persona on the empty chat screen showed it as active, but the first send created the chat without it. The bubble then fell back to the old user name and the persona panel showed "No persona chosen". The first send now carries the chosen persona into the new chat before the user's bubble is drawn and before the turn is saved, so the first user turn shows the persona's name and avatar and later turns keep it.
+- **Avatars in the chat box:** Every reply shows its character's picture while it streams and after a reload, and your own messages show your persona's picture at the same size. A reply bubble could show only the initials circle while the character's saved picture was there; the bubble and the left panel now read the same saved picture, and a new reply gets its picture as soon as it starts. A character with no picture, or with a missing picture file, keeps the plain initials circle instead of an empty gap.
+- **Chat pictures stay with their message:** Each picture made from a chat bubble now keeps its record on the message itself, so it still shows in every chat, after a reload and after a rewrite. Old chats still show their pictures, and a missing file shows the plain note "Picture saved, file not found."
+- **Long thoughts scroll in their own box:** An open thought box keeps its height cap and now gets a scroll bar only when the thought is taller than the box. A short thought looks the same as before. Scrolling inside the box does not move the chat page behind it, and collapse and reopen still work.
+
+**Image Generator and the edit modes**
+
+- **One page, six modes:** The separate Image Editor page and the Image Editor tab are removed. The mode row on the Image Generator page now holds Text to Image, Image to Image, Inpaint, Outpaint, Upscale and Video. The edit tools show only in the four edit modes. A hand-off from another page opens the Image Generator page in the mode you asked for.
+- **Your picture stays put when you switch edit modes:** Moving between Inpaint, Outpaint, Image to Image and Upscale keeps the same picture and the painted mask, with its undo steps, instead of reading the file again and resetting the mask. The file is read again only for a new picture or after a reload.
+- **Resize keeps your mask and your undo steps:** Resizing the working picture in Inpaint now keeps the painted mask, stretched to the new size so it covers the same part of the picture, and undo and redo still work afterwards.
+- **No dead strips around the picture:** In the edit modes the edit area fits the picture itself, so there are no unclickable strips above or below it. The mask lines up with the picture box and keeps your painted strokes when the window is resized.
+- **The run chip returns to the right mode:** The "Picture running" / "Picture done" chip now returns to the mode that started the run, such as Image to Image, not Text to Image. Your staged picture stays in place when you leave the image page and come back through the chip.
+- **Reference pictures show their state and draw again:** Adding a reference picture no longer fails. Each reference picture now shows Loaded or Missing, a picture that did not load is not sent, and when ControlNet is on the panel says in plain words that the reference pictures will not be sent with the run.
+- **ControlNet pose files are found on disk:** The image scan now finds ControlNet files already on your PC in the folders the app reads, including a `controlnet` or `ControlNet` subfolder and pose names such as OpenPose or Control-LoRA. A file with an unknown family stays usable and is marked, and the download button is only a fallback when no file is found.
+- **ControlNet Image to Image runs again:** An Image to Image run with a ControlNet no longer stops before it starts with a message about the start picture. The resized start picture now reaches the ControlNet path correctly.
+- **The Inpaint button works right after loading a model:** While the model was loading or unloaded, the Inpaint mode button could be turned off without looking different, so a click right after Load Model finished did nothing and the page looked frozen. A finished load, a failed load and an unload now update the button at once, and a disabled mode button looks dimmed so a click is never silent.
+- **"Decoding the picture" only shows at the real end:** When the engine was reused for a new run, an old progress value could make the run jump to its last step at once, so the screen showed "Step 20 of 20 — decoding the picture" during the whole drawing pass. A failed progress read could also leave the word "decoding" on screen. Now the step and fraction come from the real current run only, and the "decoding" word clears when a run finishes, fails, stops, or the page opens with an already finished job.
+- **HOWL waits longer for a slow picture:** HOWL now waits up to 30 minutes for the engine instead of 10. A real 1024 × 1024 SDXL pose run on the 8 GB card spent over 8 minutes drawing and was still decoding on the processor when the 10-minute limit ended, so a picture that was still working was thrown away.
+- **Context Length stays locked while a model is loaded:** The Context Length slider is greyed out while a model is loaded, with the hint "Must reload the model to use. Unload the model first." It unlocks as soon as the model unloads or a load fails. Response Length stays free because it is read every turn.
+
+**Stop and failures**
+
+- **Stop is quiet and the next run starts cleanly:** Clicking Stop used to ask for memory again, reload the same model, and sometimes show the "Operation stopped — resource limits exceeded" message on the run you had just stopped. A stopped run also made the next run fail at step 0. Now Stop only stops the picture: no reload, no memory request and no resource message. The next run restarts the engine cleanly by itself. The final "Cancelled at step X of Y." line also stays on screen instead of being replaced by a short "Stopping the picture" note.
+- **A failed picture shows the engine's own reason:** When the engine says why it could not finish, for example "invalid generation parameters" from a Denoise of 1.50, the failure banner now shows that message instead of saying the app cannot tell why. The generic sentence stays only when the engine gives no message.
+- **The helper line under a failure banner matches the problem:** A refused setting now gets "Change the settings listed below, then try again." A failure that blames a real file keeps the file line. A failure the app cannot place gets one neutral line that asks to try again and points at the log, never a file. The engine message line and the open Steps list stay.
+
+**Steps list and tools**
+
+- **See the steps of a run:** The run area now keeps the engine's own lines for each run, up to the newest 200, and shows them in a small expandable "Steps" list. It can be opened while a run is going and after it ends. A failed run opens the list by default so you can read where it stopped, and a new run clears the old lines.
+- **The Steps list shows the settings each run really sent:** At the start of every image run, the Steps list gets one plain line for the model file name, mode, sampler, scheduler, steps, CFG, seed and picture size, plus denoise strength when a start picture is used and the control model name and strength when ControlNet is used. The line is built from the values really sent to the engine, so two runs can be compared.
+- **Select Object files are found where they sit:** The Select Object scan now looks in the same shared image folders as the model scan, including a `sam` or `SAM` subfolder at any depth. If no Select Object file is found, the panel names the folders it checked so you know where to add one.
+
+**Not tried by hand in this build yet:** The Inpaint button fix was checked in the browser test host, not in the packaged window. The other repairs are covered by automated tests. The packaged Windows window has not been clicked through for this update, so the look and click-through of each change is still for you to check.
+
 ## v3.0.0-beta — 2026-12-25
 
 **HOWL Chat v3.0.0-beta is the Image Editing Kit release.** It turns the Image Generator into a split workspace: **Image Generator** makes new pictures and video, and the new **Image Editor** changes an existing picture. This portable beta carries every fix from v2.3.3-beta and adds the full editing kit, the companion and VAE rules, the red unsupported-family display, and every repair from the 25 December open-item list. It contains no AI models and no personal data.
