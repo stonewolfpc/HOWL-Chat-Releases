@@ -2,6 +2,19 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v3.0.3-beta — 2026-12-27
+
+**HOWL Chat v3.0.3-beta is a tiny beta update on top of v3.0.2-beta.** This is still a beta: it is free, portable and not finished. It keeps every fix from v3.0.2-beta and repairs three rough spots found while using the Image Generator on 27 December. This portable beta contains no AI models and no personal data. Your chats, characters, worlds, settings and pictures are not changed by this update.
+
+### Plain changelog (for users)
+
+- **No black console window flashes when the Image Generator page opens:** The page checks whether Select Object can use the graphics card by running the NVIDIA tool `nvidia-smi`. The app now starts that check, the Select Object helper and the video clip readers (ffmpeg, ffprobe, the word reader) with the hidden-window flag, so no console window shows on screen. Opening the Image Generator page with Select Object models installed no longer flashes two black boxes.
+- **Right-click Recall now brings back the negative prompt, even when it was empty:** Recall all settings on a board picture always restores the negative prompt from the picture's own saved settings. A picture made without a negative prompt now clears the negative prompt box instead of leaving older words in it, and the Recall menu lists the row as **Negative Prompt (empty)**. The prompt and the LoRAs with their strengths come back as before.
+- **Opening the app no longer shows the "Chat session loaded" green box:** Restoring the last chat when the app opens is routine, so it no longer pops a green "Chat session loaded: <name>" box that closes by itself. The chat is already on screen and the load still goes to the console log. A failed chat load is unchanged.
+
+
+**Checked in the packaged app and the browser dev host:** Christofer opened the Image Generator page from a cold start in the packaged Windows app (u312 candidate) and the two black console flashes were gone. Right-click Recall of the negative prompt, including the empty case, and the quiet chat-restore notice were checked in the browser dev host over the real backend and by automated tests.
+
 ## v3.0.2-beta — 2026-12-27
 
 **HOWL Chat v3.0.2-beta is a tiny beta update on top of v3.0.1-beta.** This is still a beta: it is free, portable and not finished. It keeps every fix from v3.0.1-beta and repairs the rough spots found while using the image tools on 26 and 27 December. This portable beta contains no AI models and no personal data. Your chats, characters, worlds, settings and pictures are not changed by this update.
