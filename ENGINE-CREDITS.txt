@@ -1,4 +1,4 @@
-HOWL Chat 3.0.3-beta - Engine Credits and Third-Party Notices
+HOWL Chat 3.0.4-beta - Engine Credits and Third-Party Notices
 =============================================================
 
 HOWL Chat is owned by Stone Wolf Systems and is governed by the licence in
@@ -28,14 +28,19 @@ first.
 --------------------------------------
 - Project: https://github.com/leejet/stable-diffusion.cpp
 - Licence: MIT (THIRD_PARTY_NOTICES\stable-diffusion.cpp-MIT.txt)
-- Version: commit f5917dd, release master-1278-f5917dd
-- Origin: CUDA pack is the stable-diffusion.cpp release master-1278-f5917dd Windows x64 CUDA 12 archive
-  https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1278-f5917dd/sd-master-f5917dd-bin-win-cuda12-x64.zip
-  SHA-256 dc814cb8bdb7e07225e1d354fdcf4dc281617fe4c1f56cad241c31aa18afd420
+- Version: release master-1352-400a530, commit 400a530 (upstream source 400a53052b71177602590abfb33f8a39829d7d0a)
+- Origin: built on 2026-12-28 from the clean upstream source at commit
+  400a53052b71177602590abfb33f8a39829d7d0a with ggml commit
+  1b15aef807daf06dd5b1818970f53a1f1855fc73 plus the Pascal sm_61 DGL CUDA
+  graph patch, built with GGML_CUDA_GRAPHS=ON and CUDA 12.8.1 Windows x64.
+  It carries no private IP-Adapter, FLUX ControlNet or fork LoRA code.
+  sd-server.exe SHA-256 b59b535c4cd8661c3e01f7602408b3cde89cb9c8119c1b0e50ad211cecac652b;
+  sd-cli.exe SHA-256 0c9e2085ef99692e4ec73bbf1de730e283e7dc7e2b794329cd0e639c5acdabce.
   The Vulkan pack stays on release master-1204-682da3a.
 - CUDA pack: runtime\stablediffusion (sd-server.exe, sd-cli.exe,
   stable-diffusion.dll, ggml.dll, ggml-base.dll, ggml-cuda.dll, CPU backend
-  libraries, webm.dll and libwebp libraries).
+  libraries, webm.dll and libwebp libraries; this build links the webm and
+  webp code inside stable-diffusion.dll and the pack keeps the same file set).
 - Vulkan pack: runtime\stablediffusion-vulkan (sd-server.exe, sd-cli.exe,
   stable-diffusion.dll, ggml-vulkan.dll and companion libraries).
 - Both packs carry the same library notices:
