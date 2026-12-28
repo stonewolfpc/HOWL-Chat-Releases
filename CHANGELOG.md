@@ -2,6 +2,17 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v3.0.4-beta — 2026-12-28
+
+**HOWL Chat v3.0.4-beta is a small beta update on top of v3.0.3-beta.** This is still a beta: it is free, portable and not finished. It keeps every fix from v3.0.3-beta and moves the picture engine to a newer upstream version. It also turns on CUDA graphs for NVIDIA Pascal cards (such as the GTX 1080), which makes FLUX pictures faster while the saved picture stays the same. This portable beta contains no AI models and no personal data. Your chats, characters, worlds, settings and pictures are not changed by this update. There are no new features and no UI changes.
+
+### Plain changelog (for users)
+
+- **New picture engine:** The picture engine is now upstream stable-diffusion.cpp master-1352-400a530 (commit `400a530`, 27 December 2026). It is built from the clean upstream source with ggml commit `1b15aef8` and has no private IP-Adapter, FLUX ControlNet or fork LoRA code. The Vulkan engine pack is unchanged (master-1204-682da3a).
+- **Faster FLUX pictures on Pascal cards (GTX 1080 and similar):** The engine now uses CUDA graphs on Pascal (compute 6.1), with the same sm_61 patch and `GGML_CUDA_GRAPHS=ON` build flag proved in the private dev build. In the direct engine test (FLUX.1 dev, 832 x 1240, 28 steps, seed 42) step time went from 10.63 to 9.71 seconds per step, sampling from 297.55 to 271.82 seconds, and total engine time from 329.07 to 302.66 seconds. The saved PNG was byte-identical to the accepted baseline, SHA-256 `583da1969ac6e2ca6749e4a223490e733aa7c3aead9d387de2cebcba58b7638a`. Same picture, less wait.
+- **Chat engine llama.cpp is unchanged:** The chat runtime is already prebuilt llama.cpp build b13572 (commit `38551e82b479a0275da98c5593b78124f5cd8593`, 21 December 2026). That is newer than stable tag v1.2.0 (16 December 2026), so it stays as it is and was not downgraded.
+- **What did not change:** No new features, no UI changes, no setting changes and no version jump. The portable zip still contains no models and no personal data. Beta stays free: no card, no subscription.
+
 ## v3.0.3-beta — 2026-12-27
 
 **HOWL Chat v3.0.3-beta is a tiny beta update on top of v3.0.2-beta.** This is still a beta: it is free, portable and not finished. It keeps every fix from v3.0.2-beta and repairs three rough spots found while using the Image Generator on 27 December. This portable beta contains no AI models and no personal data. Your chats, characters, worlds, settings and pictures are not changed by this update.
