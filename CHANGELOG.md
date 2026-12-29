@@ -2,6 +2,18 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v3.0.5-beta — 2026-12-29
+
+**HOWL Chat v3.0.5-beta is a tiny beta update on top of v3.0.4-beta.** This is still a beta: it is free, portable and not finished. It keeps every fix from v3.0.4-beta and repairs four small rough spots found while using the Image Generator. There are no new features and the picture engine is unchanged. This portable beta contains no AI models and no personal data. Your chats, characters, worlds, settings and pictures are not changed by this update.
+
+### Plain changelog (for users)
+
+- **Remove a model folder beside its row:** The Image Generator Model card now lists every model folder with a small ✕ button beside it. Clicking ✕ asks one confirmation in plain words: "This does not delete any files. It only stops Howl from looking in this folder." After you confirm, Howl removes the folder, rescans the remaining folders, refreshes the model list and says plainly what changed (how many models from that folder are no longer listed). Files on disk stay where they are.
+- **Right VAE for FLUX and FLUX.3 Klein models:** FLUX models now accept a renamed copy of the exact `ae.safetensors` by its bytes instead of refusing it by name. FLUX.3 Klein finds its own `flux2-vae.safetensors` copy in a `companions` folder inside a scanned model folder, and rejects the FLUX.2 dev copy with a plain reason. A missing or wrong VAE is refused before the run starts and names the file the model needs.
+- **Step counter no longer jumps to the last step while weights load:** The step counter could jump to the final step at once. A job reports tensor loading as `80/80` with `unit:"tensors"`, and the app turned that into 100% progress, which the step counter read as the last step before sampling had reached step 1. The app now reads the active job first instead of the old progress route, ignores loading and VAE-decode fractions as step progress, and reads the old progress route only when no job is active.
+- **Last preview picture stays on screen until the next frame arrives:** The preview window no longer clears between images. The spinner and the empty preview surface no longer replace a picture that is already shown, and when a frame stops changing the app keeps the picture and adds the caption `The preview has stopped changing...` instead of clearing it.
+- **What did not change:** No new features, no engine change and no version jump. The portable zip still contains no models and no personal data. Beta stays free: no card, no subscription.
+
 ## v3.0.4-beta — 2026-12-28
 
 **HOWL Chat v3.0.4-beta is a small beta update on top of v3.0.3-beta.** This is still a beta: it is free, portable and not finished. It keeps every fix from v3.0.3-beta and moves the picture engine to a newer upstream version. It also turns on CUDA graphs for NVIDIA Pascal cards (such as the GTX 1080), which makes FLUX pictures faster while the saved picture stays the same. This portable beta contains no AI models and no personal data. Your chats, characters, worlds, settings and pictures are not changed by this update. There are no new features and no UI changes.
