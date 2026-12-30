@@ -2,6 +2,21 @@
 
 This file lists user-visible changes to HOWL Chat.
 
+## v3.0.6-beta — 2026-12-30
+
+### Plain changelog (for users)
+
+- **Z-Image LoRAs sort under Z-Image:** Z-Image LoRAs that use the diffusers/ModelScope names (`context_refiner`, `noise_refiner`, `layers.N.attention/feed_forward`) or plain `diffusion_model.layers` attention without `adaLN_modulation` are now read as Z-Image, so they sort under Z-Image and are offered for Z-Image models. No board sections were added.
+- **Chat lorebook picker shows your lorebooks:** The chat Add Lorebook picker now waits for the canonical lorebook library to load before it builds the list, so it lists the lorebooks on disk instead of saying no additional lorebooks are available. The sidebar lorebook picker waits the same way.
+- **Adding a model folder explains a failure:** When a model folder cannot be added, the app now says the folder may be unavailable or a file in it could not be read, with the recovery step to check the folder can be opened, wait a moment and press Add model folder again. The image log also records the real detail in plain words, and nothing is removed from disk.
+- **Cancel batch no longer starts or stops the engine with no job:** A cancelled picture job is now noticed before any engine load, so a queued job cancelled in a batch no longer starts the engine for no job; and a cancelled run's "client request cancelled" error no longer makes the app recycle and reload the engine.
+- **Picture job starts while the chat model is loaded:** When the image model is already loaded and the chat model holds memory too, the handoff now judges the picture job as a small extra step for the resident image model instead of charging the whole image model a second time. Howl can free the chat model and finish the picture instead of failing for low VRAM and only working on a retry.
+- **Engine crash is called a crash, not a failed start:** A picture-engine crash during a run (including a dropped connection while the job was running) now says "The engine crashed during the run, so the picture was not made." with the next step to try once more, make the picture smaller, or read the log. A startup failure still says the engine did not start.
+- **Blank picture banner names the real reason:** When the engine returns a blank picture, the banner now says "The engine returned a blank picture. The model file may be damaged. Try another quant." with the next step to check the download or pick another file for this family. It no longer says the app cannot tell why.
+- **Z-Image base files are read as Z-Image base:** A Z-Image base file now gets the maker's base defaults: 30 steps, CFG 4 with the negative prompt, Euler sampler, Simple schedule and flow shift 3. Z-Image Turbo keeps 8 steps and CFG 1. The app tells them apart by the weights inside the file, not by the file name, and older scan records are refreshed once.
+
+- **What did not change:** No new features, no engine change and no version jump. The portable zip still contains no models and no personal data. Beta stays free: no card, no subscription.
+
 ## v3.0.5-beta — 2026-12-29
 
 **HOWL Chat v3.0.5-beta is a tiny beta update on top of v3.0.4-beta.** This is still a beta: it is free, portable and not finished. It keeps every fix from v3.0.4-beta and repairs four small rough spots found while using the Image Generator. There are no new features and the picture engine is unchanged. This portable beta contains no AI models and no personal data. Your chats, characters, worlds, settings and pictures are not changed by this update.
